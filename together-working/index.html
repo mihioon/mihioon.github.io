@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Together Working · 박미현</title>
+<meta name="description" content="박미현 — Backend · Realtime Developer">
+<style>
+:root { --fg:#1c1f23; --muted:#5b6470; --line:#e3e6ea; --accent:#2f5bd3; --bg:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6e8eb; --muted:#9aa3ad; --line:#2c3138; --accent:#7ea2ff; --bg:#15181c; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  word-break:keep-all; }
+main { max-width:780px; margin:0 auto; padding:56px 24px 80px; }
+header h1 { font-size:30px; margin:0; letter-spacing:-0.02em; }
+header .role { color:var(--muted); margin:2px 0 10px; }
+header .contact a { color:var(--fg); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+h2 { font-size:19px; margin:44px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--fg); }
+h3 { font-size:16.5px; margin:28px 0 6px; }
+h4 { font-size:15px; margin:20px 0 4px; }
+p { margin:6px 0; }
+ul { margin:4px 0; padding-left:20px; }
+li { margin:3px 0; }
+code { font:13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--line); padding:1px 4px; border-radius:4px; }
+table { border-collapse:collapse; margin:10px 0 14px; width:100%; font-size:14px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+mark.todo { background:#ffe58a; color:#3b2f00; padding:0 4px; border-radius:3px; }
+@page { margin:16mm 14mm; }
+@media print {
+  :root { --fg:#000; --muted:#444; --line:#ddd; --accent:#000; --bg:#fff; }
+  main { padding:0; max-width:none; }
+  body { font-size:10.5pt; }
+  h2, h3, h4 { break-after:avoid; }
+  li { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><p class="role"><a href="../">← 박미현 이력서</a></p><h1>Together Working</h1></header>
+<h2>개요</h2>
+<p>친구들과 방에 모여 3D 캐릭터로 상태와 대화를 나누는 실시간 데스크톱 앱입니다(Windows, macOS). 2026년 10월에 합류해 서버를 혼자 설계하고 운영하며, 앱의 성능과 구조 개선도 함께 맡고 있습니다.</p>
+<ul><li>
+기간: 2026.10 ~ 현재
+</li><li>
+역할: 서버 전체(API, 실시간 서버, 데이터 이전, 인프라), 앱 성능 개선
+</li><li>
+기술: Kotlin, Spring Boot, JPA, PostgreSQL, Node.js, TypeScript, WebSocket, Electron, AWS Lightsail, Docker Compose, Caddy, Grafana, Loki, GitHub Actions
+</li></ul>
+<h2>규모 (2026년 12월)</h2>
+<table><thead><tr><th>지표</th><th>값</th><th>출처</th></tr></thead><tbody>
+<tr><td>MAU / DAU</td><td>약 5,900명 / 약 3,400명</td><td>관리자 지표(로그인 이용자)</td></tr>
+<tr><td>최대 동시 접속</td><td>약 2,800명</td><td>실시간 서버 로그</td></tr>
+<tr><td>실시간 메시지 프레임(수신)</td><td>하루 약 1,290만 건, 평균 초당 150건, 최대 280건</td><td>실시간 서버 로그</td></tr>
+<tr><td>HTTP API 요청</td><td>하루 약 125만 건, 저녁 피크 초당 20~30건</td><td>API 접근 로그</td></tr>
+</tbody></table>
+<p>켜 두고 쓰는 앱이라 하루 이용자의 80% 이상이 밤에 동시에 접속해 있습니다.</p>
+<h2>주요 개선 한눈에 보기</h2>
+<table><thead><tr><th>항목</th><th>전</th><th>후</th><th>측정</th></tr></thead><tbody>
+<tr><td>접속당 Firebase 다운로드</td><td>5.0MB</td><td>0.89MB(-82%)</td><td>운영</td></tr>
+<tr><td>월 인프라 비용</td><td>약 14만 원(10월)</td><td>약 6~7만 원(서버 포함 예상)</td><td>청구서, 요금제</td></tr>
+<tr><td>앱 첫 실행</td><td>3.78초</td><td>0.47초</td><td>로컬</td></tr>
+<tr><td>앱 시작 요청 수</td><td>131개</td><td>17개</td><td>로컬</td></tr>
+<tr><td>Caddy 메모리(heap)</td><td>181MB</td><td>41MB</td><td>재현 환경</td></tr>
+<tr><td>API 서버 남은 메모리</td><td>545MB</td><td>787MB</td><td>운영(서버 분리 전후)</td></tr>
+<tr><td>API Metaspace</td><td>132MB</td><td>24MB</td><td>로컬</td></tr>
+<tr><td>앱 렌더러 메모리</td><td>756MB</td><td>524MB</td><td>로컬</td></tr>
+</tbody></table>
+<h2>1. Firebase에서 자체 서버로 이전</h2>
+<p>서비스 데이터가 Firebase Realtime Database에 있어서 요금, 보안 규칙, 도메인 규칙을 서버에서 관리할 수 없었습니다. 합류 50일 만인 11월 21일, 한 번의 점검으로 Spring과 PostgreSQL 서버로 옮겼습니다.</p>
+<ul><li>
+21개 도메인을 옮기는 이전 도구를 만들었습니다. API 서버의 도메인 코드를 그대로 가져다 써서 같은 규칙을 두 번 구현하지 않았습니다.
+</li><li>
+도메인마다 트랜잭션을 나누고, 중간에 멈춰도 이어서 할 수 있게 기록을 남겼습니다. 처음 보는 데이터가 나오면 추측하지 않고 멈추게 했고, 읽은 건수와 넣은 건수, 버린 건수가 맞는지 마지막에 검증했습니다.
+</li><li>
+운영 백업(51MB)으로 리허설해 내려받기 1분 32초, 넣기 약 1분 30초, 검증 50초를 미리 확인했습니다.
+</li><li>
+처음에는 조금씩 옮기는 방식을 설계했지만, 전환 직전 운영 브랜치에 개발 커밋 278개가 반영되지 않은 것을 발견했습니다. 두 저장소를 오래 함께 맞추는 쪽이 더 위험하다고 보고 한 번에 옮기는 것으로 계획을 바꿨습니다.
+</li><li>
+20시에 점검을 시작해 다음 날 0시 45분쯤 서비스를 다시 열었습니다. 점검 뒤 일부 계정이 잘못 분류된 것을 찾아 바로 바로잡았습니다.
+</li></ul>
+<h2>2. 실시간 방 서버와 통신 규약</h2>
+<p>Firebase를 쓰던 때는 다운로드의 약 4분의 3이 방 상태를 퍼뜨리는 데서 나왔습니다. Node.js와 TypeScript로 방 서버를 새로 만들고 통신 규약을 버전으로 관리했습니다.</p>
+<ul><li>
+앱마다 웹소켓을 하나로 합쳐 연결 수를 절반으로 줄였습니다.
+</li><li>
+서버는 값이 바뀌었다는 알림만 보내고, 앱이 ETag로 필요한 것만 다시 읽습니다. 같은 알림은 2초 안에 한 번으로 합치고, 전체 알림은 0~60초 사이로 흩어서 한꺼번에 몰리지 않게 했습니다.
+</li><li>
+하트비트는 ping으로만 하고, 캐릭터 정보는 방에 들어올 때 한 번만 보내고, 대화는 200ms씩 모아서 저장합니다.
+</li><li>
+원격 설정으로 일부 방부터 옮기고, 문제가 생기면 이전 방식으로 돌아가는 길을 남겨 두었습니다.
+</li></ul>
+<p>운영과 같은 사양(2 vCPU, 2GB)의 부하 테스트에서 동시 5,000 연결일 때 지연 p99 9ms, CPU 9%였고, 서버를 재시작해도 2,000 연결이 4.8초 안에 다시 붙었습니다. 1만 명이 붙는 데 96초가 걸리던 문제는 이벤트마다 복원 파일 전체를 다시 만들던 것이 원인이어서, 1초에 한 번만 만들도록 바꿔 12.6초로 줄였습니다.</p>
+<p>대화 저장 방식은 세 가지를 계산해 보고 골랐습니다. 동시 3,300명, 순간 초당 165줄을 가정했을 때 줄마다 조회하면 초당 1,000번이 넘는 요청이, 줄마다 내부 호출을 하면 CPU 25%가 나왔습니다. 200ms씩 묶으면 초당 5번 이하, CPU 1% 안팎이라 이 방식을 택했습니다.</p>
+<h2>3. 트래픽 분석과 요금 절감</h2>
+<p>Firebase 다운로드가 하루 15GB를 넘으면서 요금이 빠르게 늘었습니다. 경로별 프로파일로 큰 부분부터 하나씩 고쳤습니다.</p>
+<ul><li>
+방 멤버 쓰기의 47%가 거부되고 있었습니다. 이전 연결의 연결 해제 처리가 늦게 실행되면서 방 멤버 정보를 지웠고, 그 뒤의 하트비트가 계속 거부되어 방에 있는데도 보이지 않는 사용자가 생긴 것이었습니다. 거부될 때만 다시 등록하도록 고쳤습니다.
+</li><li>
+2분에 12,285번 쓰던 방 하트비트를 방 단위 신호 하나로 바꿨습니다.
+</li><li>
+다운로드의 16%를 차지하던 카탈로그는 버전을 먼저 확인하고 로컬에 캐시하도록 바꿨습니다.
+</li><li>
+30초마다 방 개수를 읽던 폴링은 서버 요약 하나로, 친구 한 명당 네 개씩 걸던 구독은 목록 하나로 줄였습니다.
+</li></ul>
+<p>접속당 다운로드가 5.0MB에서 0.89MB로 82% 줄었고, 하루 다운로드는 15.5GB에서 2.8GB가 됐습니다. 자체 서버로 옮긴 뒤 Firebase 요금은 하루 2,000~3,800원에서 100~300원 수준으로 내려갔습니다. 대신 서버 요금이 생겼지만, 무료 기간이 끝난 뒤를 기준으로 계산해도 월 인프라 비용은 10월의 약 14만 원에서 약 6~7만 원으로 절반 이하입니다.</p>
+<h2>4. 3D 파일 배포 개선</h2>
+<p>앱 2,000대가 한꺼번에 다시 접속할 때 3D 파일이 2GB 서버를 거쳐 내려가면서 서버 자원을 차지했고, 앱은 파일 100개를 다 받을 때까지 화면을 그리지 못했습니다.</p>
+<p>서버는 파일 대신 Storage 주소를 돌려주고, 앱은 첫 화면을 띄운 뒤에 파일을 받도록 바꿨습니다. 캐시 키도 주소 대신 파일 내용의 해시로 바꿔 업데이트 후에도 캐시가 유지되게 했습니다. 로컬 측정 기준으로 앱 첫 실행이 3.78초에서 0.47초로, 시작 요청이 131개에서 17개로 줄었고, 업데이트할 때마다 7.8MB를 다시 받던 것도 없어졌습니다.</p>
+<h2>5. 보안 규칙 정리</h2>
+<p>앱이 DB에 직접 쓰는 구조라 보안 규칙이 권한 검사의 전부였습니다. 규칙을 하나씩 확인해 누구나 쓸 수 있던 규칙 40곳과 공개 읽기로 노출되던 민감한 값을 찾아 막았고, 앱이 로컬 키로 하던 라이선스 판정을 서버의 계정과 기기 기준 판정으로 옮겼습니다. 자체 서버로 옮긴 뒤에는 1,696줄이던 규칙을 꼭 필요한 읽기 세 곳만 남기고 정리했고, URL에 사용자 식별자가 남지 않도록 API 23개를 바꿨습니다.</p>
+<h2>6. 장애 대응</h2>
+<ul><li>
+메모리 부족: 2GB 서버가 메모리 부족으로 느려졌는데 콘솔에는 메모리 그래프가 없었습니다. 15초마다 서버와 컨테이너 메모리를 기록하는 도구를 만들어 Grafana로 보면서, Caddy의 요청 제한 모듈이 IP마다 버퍼와 지표를 만들고 지우지 않는다는 것을 소스에서 확인했습니다. 설정을 바꿔 재현 환경에서 heap을 181MB에서 41MB로 줄였습니다.
+</li><li>
+JDK 취약점: OpenJDK 원격 코드 실행 취약점(CVSS 9.2)이 공지되자 JDK 배포판을 바꿔 약 2시간 만에 운영에 반영했습니다. 이때 이미지 빌드가 사흘째 실패하고 있던 것을 알게 되어 빌드 감시도 추가했습니다.
+</li><li>
+부하 테스트: 동시 2,000명 시나리오에서 46,026건 중 오류 0건, p99 35ms를 확인했고, 테스트 중 DB 커넥션 풀 교착과 복원 파일 버그를 찾아 고쳤습니다.
+</li></ul>
+<h2>7. 서버 분리와 JVM 튜닝</h2>
+<p>1,213명일 때 CPU 9%를 측정해 동시 3,300명이면 서버 한 대가 버스트 기준선을 넘는다고 보고, API 서버와 실시간 서버를 두 대로 나눴습니다. 서버끼리 쓰는 포트는 외부에서 닿지 않게 막았고, 이전 버전 앱의 요청을 그대로 다시 보내는 리허설로 호환성을 확인했습니다. 분리 후 API 서버의 남은 메모리는 545MB에서 787MB로 늘었습니다.</p>
+<p>API 컨테이너 메모리 526MB를 jcmd로 나눠 보니 heap이 192MB, Metaspace가 176MB였고, Metaspace가 큰 이유는 라이브러리 클래스 3만 4천여 개 때문이었습니다. 코드를 다시 짜는 대신 이미지를 빌드할 때 AppCDS 아카이브를 만들어 넣었고, 로컬 측정에서 시작 시간이 약 30% 줄고 Metaspace는 132MB에서 24MB가 됐습니다.</p>
+<h2>8. 앱 성능과 구조</h2>
+<ul><li>
+렌더러 메모리를 756MB에서 524MB로(31%), CPU 사용을 35% 줄였고, 런처의 GPU 사용은 18~20%에서 6~7%로 낮췄습니다.
+</li><li>
+4만 3천 줄이던 app.js를 기능 단위로 나눠 88% 줄였습니다. 코드가 한 글자도 바뀌지 않고 옮겨졌는지 검사하는 도구를 만들어 동작이 달라지지 않게 했습니다.
+</li></ul>
+<h2>시도했다가 되돌린 것</h2>
+<p>DDoS에 대비해 API를 Cloudflare 프록시 뒤에 두었는데, 무료 요금제에서는 한국 트래픽이 해외 거점을 거치면서 연결 시간이 12ms에서 128ms로 늘었습니다. 이틀 만에 되돌리고, 공격이 있을 때만 켜는 절차를 남겼습니다. 그 뒤로는 CDN을 정하기 전에 거점과 지연부터 측정합니다.</p>
+<h2>일하는 방식</h2>
+<ul><li>
+고치기 전에 먼저 잽니다. 부하 테스트, 프로파일, 메모리 기록으로 원인을 확인한 것만 고칩니다.
+</li><li>
+이전, 서버 분리, 배포 절차는 로컬에 같은 구성을 띄워 되돌리기까지 연습한 뒤 운영에서 합니다.
+</li><li>
+운영 배포는 main 브랜치와 태그에서만, DB에는 비즈니스 규칙을 두지 않기 같은 팀 규칙은 CI 검사로 강제합니다.
+</li></ul>
+</main>
+</body>
+</html>
